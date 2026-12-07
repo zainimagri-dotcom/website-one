@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Puzzle ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --pink:#d77b9e;
+  --deep:#9e496d;
+  --cream:#fff8f3;
+  --soft:#fce8ed;
+  --text:#704557;
+}
+
+* {box-sizing:border-box}
+
+body {
+ margin:0;
+ background:var(--cream);
+ color:var(--text);
+ font-family:'Poppins',sans-serif;
+ overflow-x:hidden;
+}
+
+nav {
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #f2dce4;
+ background:#fffaf7;
+}
+
+.logo {
+ font-family:'Playfair Display',serif;
+ font-size:23px;
+ color:var(--deep);
+}
+
+nav span {font-size:12px;color:#b47b91}
+
+.hero {
+ padding:65px 20px 35px;
+ text-align:center;
+ background:linear-gradient(145deg,#fff0f3,#fff9f2);
+}
+
+.heart {
+ font-size:48px;
+ animation:beat 1.5s infinite;
+}
+
+@keyframes beat {
+ 50% {transform:scale(1.15)}
+}
+
+h1,h2 {
+ font-family:'Playfair Display',serif;
+ font-weight:500;
+}
+
+.hero h1 {
+ font-size:clamp(34px,8vw,55px);
+ margin:15px 0 10px;
+ color:#a84f76;
+}
+
+.hero p {
+ font-size:13px;
+ line-height:1.8;
+ color:#a47b8b;
+}
+
+.section {
+ max-width:650px;
+ padding:35px 20px;
+ margin:auto;
+}
+
+.heading {
+ text-align:center;
+ margin-bottom:25px;
+}
+
+.heading h2 {
+ font-size:30px;
+ color:var(--deep);
+ margin-bottom:7px;
+}
+
+.heading p {
+ font-size:12px;
+ color:#aa8393;
+}
+
+.card {
+ background:white;
+ border:1px solid #f3dce5;
+ border-radius:22px;
+ padding:22px;
+ box-shadow:0 8px 28px #b66b8410;
+ margin-bottom:22px;
+}
+
+.upload {
+ display:block;
+ border:2px dashed #e8b7c9;
+ border-radius:16px;
+ padding:18px;
+ text-align:center;
+ color:#b36a89;
+ cursor:pointer;
+ font-size:13px;
+}
+
+.upload input {display:none}
+
+#preview {
+ display:none;
+ width:100%;
+ max-height:220px;
+ object-fit:cover;
+ border-radius:14px;
+ margin-top:15px;
+}
+
+.puzzle {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:5px;
+ width:min(100%,390px);
+ aspect-ratio:1;
+ margin:20px auto;
+ background:#f5d9e4;
+ padding:6px;
+ border-radius:17px;
+}
+
+.tile {
+ border:0;
+ border-radius:8px;
+ background-color:#f7dce6;
+ background-size:300% 300%;
+ cursor:pointer;
+ position:relative;
+ transition:transform .15s,outline .15s;
+ min-width:0;
+}
+
+.tile.selected {
+ outline:4px solid #c74f82;
+ transform:scale(.94);
+ z-index:2;
+}
+
+.tile:after {
+ content:'';
+ position:absolute;
+ inset:0;
+ border:1px solid #ffffff35;
+ border-radius:8px;
+}
+
+.tile span {
+ position:absolute;
+ bottom:5px;
+ right:7px;
+ color:white;
+ font-size:10px;
+ text-shadow:0 1px 4px #633;
+}
+
+.controls {
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ justify-content:center;
+}
+
+button {
+ font-family:'Poppins',sans-serif;
+ cursor:pointer;
+}
+
+.btn {
+ border:0;
+ border-radius:30px;
+ padding:12px 20px;
+ background:var(--pink);
+ color:white;
+ font-size:12px;
+}
+
+.btn.secondary {
+ background:#fff0f4;
+ color:var(--deep);
+ border:1px solid #f1c8d8;
+}
+
+.stats {
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+ margin:20px 0;
+}
+
+.stats strong {
+ display:block;
+ font-size:23px;
+ color:var(--deep);
+}
+
+.stats small {font-size:10px;color:#b18a99}
+
+.message {
+ text-align:center;
+ display:none;
+ padding:20px 10px;
+ animation:appear .6s ease;
+}
+
+@keyframes appear {
+ from {opacity:0;transform:translateY(15px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+.message h2 {
+ color:#c45482;
+ font-size:30px;
+}
+
+.message p {font-size:13px;line-height:1.9}
+
+input[type=text],input[type=date],textarea {
+ width:100%;
+ border:1px solid #edcfdb;
+ border-radius:12px;
+ padding:12px;
+ margin:7px 0 15px;
+ font-family:inherit;
+ color:var(--text);
+ background:#fffafc;
+ outline:none;
+}
+
+textarea {resize:vertical;min-height:110px}
+
+label.field {
+ font-size:12px;
+ color:#9d657e;
+}
+
+.letter {
+ text-align:center;
+}
+
+.letter-content {
+ display:none;
+ line-height:2;
+ font-size:13px;
+ white-space:pre-wrap;
+}
+
+.envelope {
+ font-size:45px;
+ margin:10px;
+ cursor:pointer;
+}
+
+footer {
+ text-align:center;
+ padding:30px 15px;
+ background:#fff0f4;
+ font-size:11px;
+ color:#a67c8e;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">Love Puzzle ♡</div>
+ <span>A little piece of love</span>
+</nav>
+
+<header class="hero">
+ <div class="heart">💗</div>
+ <h1>A Story Made of Pieces</h1>
+ <p>
+ Every little piece has a story.<br>
+ Can you put them all together?
+ </p>
+</header>
+
+<main>
+
+<section class="section">
+
+ <div class="heading">
+  <h2>Our Love Puzzle</h2>
+  <p>Choose a photo and complete the little puzzle.</p>
+ </div>
+
+ <div class="card">
+
+  <label class="upload">
+   📷 Choose your favorite photo
+   <input type="file" id="photo" accept="image/*">
+  </label>
+
+  <img id="preview" alt="Your uploaded photo">
+
+  <div class="stats">
+   <div>
+    <strong id="moves">0</strong>
+    <small>MOVES</small>
+   </div>
+   <div>
+    <strong id="level">3 × 3</strong>
+    <small>PUZZLE</small>
+   </div>
+   <div>
+    <strong id="status">♡</strong>
+    <small>STATUS</small>
+   </div>
+  </div>
+
+  <div class="puzzle" id="puzzle"></div>
+
+  <p style="text-align:center;font-size:11px;color:#ad8294">
+   Tap one piece, then tap another piece to swap them.
+  </p>
+
+  <div class="controls">
+   <button class="btn" onclick="shuffle()">♡ Shuffle Puzzle</button>
+   <button class="btn secondary" onclick="resetPuzzle()">Reset</button>
+  </div>
+
+  <div class="message" id="success">
+   <div style="font-size:45px">💐</div>
+   <h2>You Did It!</h2>
+   <p>
+    Every piece has found its place.<br>
+    Just like every beautiful memory has its own place in our hearts.
+   </p>
+   <p>Made with love ♡</p>
+  </div>
+
+ </div>
+</section>
+
+<section class="section">
+
+ <div class="heading">
+  <h2>Our Little Story</h2>
+  <p>A special story, written by two hearts.</p>
+ </div>
+
+ <div class="card">
+  <label class="field">First person's name</label>
+  <input type="text" id="person1" value="Someone Special">
+
+  <label class="field">Second person's name</label>
+  <input type="text" id="person2" value="My Favorite Person">
+
+  <label class="field">Our special date</label>
+  <input type="date" id="specialDate" value="2026-04-30">
+
+  <button class="btn" onclick="updateStory()">Save Changes ♡</button>
+
+  <div style="text-align:center;margin-top:20px">
+   <h2 id="couple" style="color:#b4517c">Someone Special & My Favorite Person</h2>
+   <p style="font-size:12px">Together since</p>
+   <h2 id="days" style="color:#c85d87">♡</h2>
+   <p style="font-size:11px;color:#aa8493">And many more memories to come.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+
+ <div class="heading">
+  <h2>A Secret Letter</h2>
+  <p>There is something hidden inside this little envelope.</p>
+ </div>
+
+ <div class="card letter">
+  <div class="envelope" onclick="openLetter()">💌</div>
+  <button class="btn" onclick="openLetter()">Open My Letter</button>
+
+  <div class="letter-content" id="letter">
+   <h2 style="color:#b4517c">Dear My Love ♡</h2>
+   <p id="letterText">
+    You are one of the most beautiful parts of my story.
+
+    Thank you for every little moment,
+    every laugh, and every memory.
+
+    I hope we keep creating beautiful
+    stories together.
+
+    With love, always. ♡
+   </p>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="heading">
+  <h2>Write Your Own Letter</h2>
+  <p>Make this website yours.</p>
+ </div>
+
+ <div class="card">
+  <label class="field">Your personal message</label>
+  <textarea id="customLetter">You are one of the most beautiful parts of my story.
+
+Thank you for every little moment,
+every laugh, and every memory.
+
+I hope we keep creating beautiful stories together.
+
+With love, always. ♡</textarea>
+
+  <button class="btn" onclick="saveLetter()">Save Letter ♡</button>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div style="font-size:25px">♡</div>
+ LOVE PUZZLE
+ <p>Every piece has a story.</p>
+ <p>Made with love.</p>
+</footer>
+
+<script>
+const puzzle = document.getElementById('puzzle');
+
+let order = [0,1,2,3,4,5,6,7,8];
+let selected = null;
+let moves = 0;
+let photoURL = null;
+let solved = false;
+
+const defaultColors = [
+ '#eab9cc','#f4d5e0','#e8aec4',
+ '#f8e3e9','#d995b3','#f4cad9',
+ '#e5b1c6','#f8dfe7','#e9bfd0'
+];
+
+function render() {
+ puzzle.innerHTML = '';
+
+ order.forEach((piece,position) => {
+  const tile = document.createElement('button');
+  tile.className = 'tile';
+
+  if(position === selected) tile.classList.add('selected');
+
+  if(photoURL) {
+   tile.style.backgroundImage = `url("${photoURL}")`;
+   tile.style.backgroundPosition =
+    `${(piece % 3)*50}% ${Math.floor(piece/3)*50}%`;
+  } else {
+   tile.style.background = defaultColors[piece];
+   tile.innerHTML = '<span>♡</span>';
+  }
+
+  tile.onclick = () => choose(position);
+  puzzle.appendChild(tile);
+ });
+
+ document.getElementById('moves').textContent = moves;
+ document.getElementById('status').textContent = solved ? '✓' : '♡';
+}
+
+function choose(position) {
+ if(solved) return;
+
+ if(selected === null) {
+  selected = position;
+ } else {
+  const temp = order[selected];
+  order[selected] = order[position];
+  order[position] = temp;
+
+  selected = null;
+  moves++;
+
+  checkSolved();
+ }
+
+ render();
+}
+
+function shuffle() {
+ do {
+  order = [0,1,2,3,4,5,6,7,8];
+  for(let i=8;i>0;i--) {
+   const j=Math.floor(Math.random()*(i+1));
+   [order[i],order[j]]=[order[j],order[i]];
+  }
+ } while(order.every((v,i)=>v===i));
+
+ moves = 0;
+ selected = null;
+ solved = false;
+
+ document.getElementById('success').style.display='none';
+ render();
+}
+
+function resetPuzzle() {
+ order = [0,1,2,3,4,5,6,7,8];
+ moves = 0;
+ selected = null;
+ solved = false;
+
+ document.getElementById('success').style.display='none';
+ render();
+}
+
+function checkSolved() {
+ solved = order.every((v,i)=>v===i);
+
+ if(solved) {
+  document.getElementById('success').style.display='block';
+ }
+}
+
+document.getElementById('photo').addEventListener('change',function(e) {
+ const file=e.target.files[0];
+ if(!file) return;
+
+ if(file.size>10*1024*1024) {
+  alert('Please choose a photo under 10 MB.');
+  return;
+ }
+
+ if(photoURL) URL.revokeObjectURL(photoURL);
+
+ photoURL=URL.createObjectURL(file);
+ document.getElementById('preview').src=photoURL;
+ document.getElementById('preview').style.display='block';
+
+ resetPuzzle();
+});
+
+function updateStory() {
+ const a=document.getElementById('person1').value || 'Someone';
+ const b=document.getElementById('person2').value || 'Someone Special';
+
+ document.getElementById('couple').textContent=a+' & '+b;
+
+ const date=new Date(document.getElementById('specialDate').value+'T00:00:00');
+ const today=new Date();
+ today.setHours(0,0,0,0);
+
+ if(isNaN(date.getTime())) return;
+
+ const difference=Math.floor((today-date)/86400000);
+
+ document.getElementById('days').textContent=
+ difference>=0 ? difference+' Days ♡' : 'Coming soon ♡';
+}
+
+function openLetter() {
+ document.getElementById('letter').style.display='block';
+ document.getElementById('letter').scrollIntoView({
+  behavior:'smooth',block:'center'
+ });
+}
+
+function saveLetter() {
+ document.getElementById('letterText').textContent=
+ document.getElementById('customLetter').value;
+
+ alert('Your letter has been updated! ♡');
+}
+
+updateStory();
+render();
+</script>
+
+</body>
+</html>
