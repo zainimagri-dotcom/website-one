@@ -1,102 +1,111 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff1f5">
-<title>Untuk Selamanya, Mungkin ♡</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Elsa ❤️</title>
 <style>
-:root{--rose:#c96f91;--wine:#75465c;--ink:#604957;--paper:#fffaf6;--pink:#f8e5eb}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 10%,#fff 0,#fff7f2 35%,#fcecf2 100%);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
-body:before,body:after{content:"";position:fixed;z-index:-1;width:240px;height:240px;border-radius:50%;filter:blur(55px);opacity:.5;background:#f3c5d5}body:before{top:-100px;left:-90px}body:after{right:-100px;bottom:-100px;background:#f7d9c9}
-main{width:min(760px,100%);margin:auto;padding:26px 17px 50px}
-.top{text-align:center;padding:26px 10px 22px}.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#b57b91}
-h1{font-size:clamp(39px,9vw,66px);font-weight:400;line-height:1.03;color:var(--wine);margin:16px 0}
-.intro{font:15px/1.8 Arial,sans-serif;color:#9b7d89;max-width:500px;margin:auto}
-.panel{background:#ffffffdf;border:1px solid #f0dce4;border-radius:27px;padding:clamp(20px,5vw,38px);box-shadow:0 18px 55px #81556b12;margin:18px auto}
-h2{text-align:center;font-size:27px;font-weight:400;color:var(--wine);margin:0 0 8px}
-.small{font:12px/1.7 Arial,sans-serif;color:#a18491;text-align:center}
-label{display:block;font:13px Arial,sans-serif;color:#956e80;margin:17px 0 7px}
-input,textarea{display:block;width:100%;border:1px solid #ead5de;border-radius:14px;padding:13px 14px;background:#fffdfd;color:#624957;font:15px/1.55 Arial,sans-serif;outline:none}
-textarea{min-height:160px;resize:vertical}input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px #c96f911c}
-button{border:0;border-radius:30px;background:var(--rose);color:white;padding:14px 22px;font:600 14px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 20px #c96f9130}
-button:disabled{opacity:.6}.secondary{background:#f6e6ec;color:var(--wine);box-shadow:none}
-.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
-#preview{display:none;max-width:100%;max-height:220px;border-radius:16px;margin-top:12px}
-#status{font:13px/1.6 Arial,sans-serif;color:#9d7889;margin-top:12px;text-align:center;overflow-wrap:anywhere}
-#share{display:none;background:#fff2f6;padding:15px;border-radius:16px;margin-top:15px;font:13px/1.7 Arial,sans-serif;overflow-wrap:anywhere}#share a{color:var(--wine)}
-#gift{display:none;text-align:center}
-.to{font:13px Arial,sans-serif;color:#b17b91;margin:10px 0 20px}
-.frame{max-width:490px;margin:0 auto 22px;padding:7px;background:white;border-radius:23px;box-shadow:0 12px 32px #81556b20}
-.frame img{width:100%;display:block;max-height:460px;object-fit:cover;border-radius:17px}
-.letter{white-space:pre-wrap;font-size:17px;line-height:1.95;padding:12px 4px;color:#705665}
-.ornament{font-size:26px;letter-spacing:9px;color:#d48aa4;margin:15px}
-#game{display:none;margin-top:30px}.board{width:min(84vw,390px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:16px auto;background:#f3dce5;padding:5px;border-radius:15px}
-.tile{min-width:0;border:0;border-radius:7px;padding:0;aspect-ratio:1;background-repeat:no-repeat;box-shadow:none}.tile.empty{background:#fff8fa;box-shadow:inset 0 0 0 1px #edd8e1}
-footer{text-align:center;color:#b18b9b;font:12px/1.9 Arial,sans-serif;padding:28px 5px}
-@media(min-width:700px){main{padding-top:42px}}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#ffe0ed,#fff0f5,#fbd1e5);
+ color:#9b4268;
+ text-align:center;
+ overflow-x:hidden;
+}
+.container{padding:45px 20px;max-width:650px;margin:auto}
+h1{font-size:38px;color:#d34f86}
+.subtitle{font-style:italic;font-size:17px}
+.card{
+ background:#ffffffc9;
+ border-radius:25px;
+ padding:28px 22px;
+ margin:25px 0;
+ box-shadow:0 8px 25px #d77b9c33;
+}
+.emoji{font-size:65px;margin:15px}
+button{
+ border:0;border-radius:30px;
+ padding:14px 25px;
+ background:#e66c9b;color:white;
+ font-size:16px;cursor:pointer;
+}
+button:hover{background:#c94e7e}
+#letter{display:none;line-height:1.9;font-size:17px}
+.heart{
+ position:fixed;bottom:-30px;
+ animation:float 7s linear infinite;
+ pointer-events:none;
+}
+@keyframes float{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 20%{opacity:1}
+ 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.footer{font-size:13px;margin:35px}
 </style>
 </head>
 <body>
-<main>
-<header class="top">
-<div class="eyebrow">sebuah surat kecil dari hati</div>
-<h1>Untuk Kamu,<br>yang Istimewa ♡</h1>
-<p class="intro">Ada banyak hal indah di dunia ini, tetapi mengenalmu adalah salah satu hal yang paling ingin kusyukuri.</p>
-<div class="ornament">✿ ♡ ✿</div>
-</header>
 
-<section class="panel" id="maker">
-<h2>Buat hadiah penuh cinta</h2>
-<p class="small">Isi semuanya di sini. Setelah itu, tautan hadiah akan dibuat otomatis—tanpa akun, database, atau pengaturan tambahan.</p>
-<label for="from">Dari siapa?</label><input id="from" maxlength="45" placeholder="Namamu">
-<label for="to">Untuk siapa?</label><input id="to" maxlength="45" placeholder="Nama orang tersayang">
-<label for="words">Tuliskan isi hatimu</label>
-<textarea id="words" maxlength="1800">Aku tidak tahu bagaimana cara terbaik untuk menjelaskan betapa berharganya dirimu. Yang aku tahu, sejak kamu hadir, ada banyak hal sederhana yang terasa jauh lebih berarti.
+<div class="container">
+ <div class="emoji">🎀🌷💗</div>
+ <p class="subtitle">A special day for someone special</p>
+ <h1>Happy Birthday!</h1>
+ <h2>Untuk Elsa ❤️</h2>
+ <p>Hari ini bukan hari biasa, hari ini adalah hari lahir seseorang yang istimewa.</p>
 
-Aku tidak meminta hubungan yang selalu sempurna. Aku hanya ingin kita terus belajar memahami, saling menjaga, dan tidak mudah menyerah hanya karena ada hari yang terasa berat.
+ <div class="card">
+  <div class="emoji">🎂</div>
+  <h2>Selamat Bertambah Usia, Elsa!</h2>
+  <p>Semoga setiap langkahmu dipenuhi kebahagiaan, setiap impianmu menemukan jalannya, dan setiap harimu punya alasan untuk tersenyum.</p>
+  <div style="font-size:35px">🕯️ 🕯️ 🕯️</div>
+ </div>
 
-Terima kasih sudah menjadi bagian dari perjalanan ini. Kalau nanti waktu membawa kita melewati banyak cerita, semoga kita tetap menjadi tempat pulang yang menenangkan bagi satu sama lain.
+ <div class="card">
+  <h2>💌 Sebuah Surat Kecil</h2>
+  <p>Ada pesan kecil yang ingin disampaikan untukmu...</p>
+  <button onclick="openLetter()">Buka Surat ❤️</button>
+  <div id="letter">
+   <hr style="border:1px solid #f3b5ce">
+   <p>Untuk Elsa tersayang,</p>
+   <p>Selamat ulang tahun. Terima kasih sudah hadir dan menjadi bagian indah dari dunia ini.</p>
+   <p>Semoga dunia selalu memperlakukanmu dengan baik. Semoga hal-hal yang selama ini kamu doakan perlahan menjadi kenyataan.</p>
+   <p>Jangan pernah merasa bahwa dirimu tidak istimewa, karena kehadiranmu sendiri sudah menjadi hadiah yang berharga.</p>
+   <p>Teruslah tumbuh, teruslah bahagia, dan jangan berhenti bermimpi.</p>
+   <h3>With Love, ❤️</h3>
+  </div>
+ </div>
 
-Aku memilihmu, hari ini, dan semoga di banyak hari setelahnya. ♡</textarea>
-<label for="photo">Pilih satu foto kenangan</label><input id="photo" type="file" accept="image/*">
-<img id="preview" alt="Pratinjau foto">
-<div class="row"><button id="create">Buat tautan romantis ♡</button></div>
-<div id="status"></div><div id="share"></div>
-<p class="small">Foto akan diperkecil otomatis lalu disertakan di tautan. Tautan bisa panjang—kirim secara utuh, jangan dipotong.</p>
-</section>
+ <div class="card">
+  <div class="emoji">🌹</div>
+  <h2>One More Wish</h2>
+  <p>Semoga tahun ini menjadi bab paling indah dalam perjalanan hidupmu.</p>
+  <p>Happy Birthday, Elsa! 💗</p>
+ </div>
 
-<section class="panel" id="gift">
-<div class="eyebrow">khusus untukmu</div><h2 id="heading">Untukmu ♡</h2><div class="to" id="sender"></div>
-<div class="frame"><img id="memory" alt="Kenangan kita"></div>
-<div class="ornament">❀</div><div class="letter" id="letter"></div>
-<div id="game">
-<h2>Satukan kembali kenangan ♡</h2>
-<p class="small">Sentuh potongan yang berada di sebelah kotak kosong untuk menyusunnya.</p>
-<div class="board" id="board"></div><div id="gameStatus" class="small">Setiap bagian punya tempatnya.</div>
-<div class="row"><button class="secondary" id="again">Acak ulang</button></div>
+ <div class="footer">
+  Made with ❤️ just for you<br>
+  ✨ A little website full of love ✨
+ </div>
 </div>
-<div class="row"><button id="play">Mainkan puzzle kenangan ♡</button></div>
-</section>
-<footer>Dengan sepenuh hati ♡<br>Semoga cerita indah ini terus berlanjut.</footer>
-</main>
+
 <script>
-const $=id=>document.getElementById(id);
-function encode(s){let b='';new TextEncoder().encode(s).forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function decode(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';let raw=atob(s);return new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0)))}
-function shrink(file){return new Promise((ok,no)=>{let r=new FileReader();r.onerror=no;r.onload=()=>{let im=new Image();im.onerror=no;im.onload=()=>{let scale=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.62))};im.src=r.result};r.readAsDataURL(file)})}
-$('photo').onchange=()=>{let f=$('photo').files[0];if(!f)return;let r=new FileReader();r.onload=()=>{$('preview').src=r.result;$('preview').style.display='block'};r.readAsDataURL(f)};
-$('create').onclick=async()=>{let f=$('photo').files[0],to=$('to').value.trim(),words=$('words').value.trim();if(!f||!to||!words){$('status').textContent='Lengkapi nama penerima, pesan, dan foto dulu ya.';return}
-$('create').disabled=true;$('status').textContent='Sedang membuat hadiah...';
-try{let data={from:$('from').value.trim(),to,words,pic:await shrink(f)},link=location.href.split('#')[0]+'#surat='+encode(JSON.stringify(data));if(link.length>190000)throw Error('Foto terlalu besar. Coba pilih foto lain.');
-$('share').style.display='block';$('share').replaceChildren();let strong=document.createElement('b');strong.textContent='Tautan hadiahmu sudah jadi ♡';let a=document.createElement('a');a.href=link;a.textContent=link;a.target='_blank';a.rel='noopener';let copy=document.createElement('button');copy.textContent='Salin tautan';copy.style.marginTop='12px';copy.onclick=async()=>{try{await navigator.clipboard.writeText(link);copy.textContent='Berhasil disalin ♡'}catch{copy.textContent='Salin tautan di atas secara manual'}};$('share').append(strong,document.createElement('br'),a,document.createElement('br'),copy);$('status').textContent='Selesai! Kirim tautan ini kepada orang tersayang.'}
-catch(e){$('status').textContent=e.message||'Ada kendala. Coba foto lain.'}finally{$('create').disabled=false}};
-let match=location.hash.match(/^#surat=(.+)$/);
-if(match){try{let d=JSON.parse(decode(match[1]));$('maker').style.display='none';$('gift').style.display='block';$('heading').textContent='Untuk '+d.to+' ♡';$('sender').textContent=d.from?'Dengan cinta, dari '+d.from:'Dari seseorang yang menyayangimu';$('memory').src=d.pic;$('letter').textContent=d.words}catch(e){$('maker').style.display='block';$('status').textContent='Tautan tidak lengkap atau rusak.'}}
-let pieces=[0,1,2,3,4,5,6,7,8];
-function near(a,b){return Math.abs((a/3|0)-(b/3|0))+Math.abs(a%3-b%3)===1}
-function render(){let root=$('board');root.replaceChildren();pieces.forEach((v,i)=>{let b=document.createElement('button');b.className='tile'+(v===8?' empty':'');if(v!==8){b.style.backgroundImage=`url("${$('memory').src}")`;b.style.backgroundSize='300% 300%';b.style.backgroundPosition=`${v%3*50}% ${(v/3|0)*50}%`;b.onclick=()=>{let z=pieces.indexOf(8);if(!near(i,z))return;[pieces[i],pieces[z]]=[pieces[z],pieces[i]];render();if(pieces.every((x,j)=>x===j))$('gameStatus').textContent='Kenangannya kembali utuh. Semoga kita juga selalu saling menjaga. ♡'}}else b.disabled=true;root.append(b)})}
-function mix(){pieces=[0,1,2,3,4,5,6,7,8];let z=8,last=-1;for(let n=0;n<100;n++){let opts=pieces.map((_,i)=>i).filter(i=>near(i,z)&&i!==last),k=opts[Math.random()*opts.length|0];[pieces[z],pieces[k]]=[pieces[k],pieces[z]];last=z;z=k}render();$('gameStatus').textContent='Pelan-pelan, susun kembali fotonya ♡'}
-$('play').onclick=()=>{$('game').style.display='block';$('play').style.display='none';mix();$('game').scrollIntoView({behavior:'smooth',block:'center'})};$('again').onclick=mix;
+function openLetter(){
+ document.getElementById("letter").style.display="block";
+}
+function heart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML=["❤️","💕","💗","🌸","✨"][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(15+Math.random()*20)+"px";
+ h.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+}
+setInterval(heart,500);
 </script>
-</body></html>
+</body>
+</html>
